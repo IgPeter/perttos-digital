@@ -9,7 +9,7 @@ import {
   getCaseStudyBySlug,
 } from "@/lib/content";
 
-type CaseStudyPageProps = PageProps<"/work/[slug]">;
+type CaseStudyPageProps = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const caseStudies = await getAllCaseStudies();

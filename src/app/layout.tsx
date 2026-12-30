@@ -20,7 +20,9 @@ export const metadata: Metadata = {
     "Web and mobile application development, digital growth, and conversion optimization for ambitious businesses.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { ProjectGallery } from "@/components/features/ProjectGallery";
 import {
   getAllCaseStudies,
   getCaseStudyBySlug,
 } from "@/lib/content";
 
-type CaseStudyPageProps = {
-  params: Promise<{ slug: string }>;
-};
+type CaseStudyPageProps = PageProps<"/work/[slug]">;
 
 export async function generateStaticParams() {
   const caseStudies = await getAllCaseStudies();
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: CaseStudyPageProps): Promise<Metadata> {
+}: Pick<CaseStudyPageProps, "params">): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = await getCaseStudyBySlug(slug);
 
@@ -38,7 +38,27 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+function CaseStudyLoading() {
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Loading case study"
+      className="space-y-8"
+      role="status"
+    >
+      <p className="text-sm text-muted-foreground">Loading case study...</p>
+      <div className="h-64 animate-pulse rounded-xl bg-muted sm:h-96" />
+      <div className="space-y-3">
+        <div className="h-6 w-1/3 animate-pulse rounded bg-muted" />
+        <div className="h-20 animate-pulse rounded-xl bg-muted" />
+      </div>
+    </div>
+  );
+}
+
+async function CaseStudyContent({
+  params,
+}: Pick<CaseStudyPageProps, "params">) {
   const { slug } = await params;
   const caseStudy = await getCaseStudyBySlug(slug);
 
@@ -47,7 +67,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16 sm:py-24">
+    <>
       <Link
         className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         href="/work"
@@ -79,6 +99,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </time>
         </header>
 
+        <ProjectGallery
+          gallery={caseStudy.gallery}
+          mobileGallery={caseStudy.mobileGallery}
+          platform={caseStudy.platform}
+          title={caseStudy.title}
+        />
+
         <section aria-labelledby="project-results" className="py-8">
           <h2 className="text-xl font-semibold" id="project-results">
             Project results
@@ -99,6 +126,16 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <MDXRemote source={caseStudy.body} />
         </div>
       </article>
+    </>
+  );
+}
+
+export default function CaseStudyPage({ params }: CaseStudyPageProps) {
+  return (
+    <main className="mx-auto w-full max-w-4xl px-6 py-16 sm:py-24">
+      <Suspense fallback={<CaseStudyLoading />}>
+        <CaseStudyContent params={params} />
+      </Suspense>
     </main>
   );
 }

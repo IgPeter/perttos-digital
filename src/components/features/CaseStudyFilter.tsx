@@ -1,20 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import type { CaseStudy, CaseStudyCategory } from "@/types/content";
+import { AppShowcaseCard } from "@/components/features/AppShowcaseCard";
+import type { CaseStudy } from "@/types/content";
 
-type FilterValue = CaseStudyCategory | "all";
+type FilterValue = "all" | "web" | "mobile" | "growth-sales";
 
 const FILTERS: { value: FilterValue; label: string }[] = [
   { value: "all", label: "All" },
-  { value: "app-development", label: "App Development" },
+  { value: "web", label: "Web Apps" },
+  { value: "mobile", label: "Mobile Apps" },
   { value: "growth-sales", label: "Growth & Sales" },
 ];
-
-function getCategoryLabel(category: CaseStudyCategory): string {
-  return category === "app-development" ? "App Development" : "Growth & Sales";
-}
 
 export function CaseStudyFilter({
   caseStudies,
@@ -25,7 +22,12 @@ export function CaseStudyFilter({
   const filteredCaseStudies =
     activeFilter === "all"
       ? caseStudies
-      : caseStudies.filter((caseStudy) => caseStudy.category === activeFilter);
+      : caseStudies.filter((caseStudy) =>
+          activeFilter === "growth-sales"
+            ? caseStudy.category === activeFilter
+            : caseStudy.category === "app-development" &&
+              caseStudy.platform === activeFilter,
+        );
 
   return (
     <div className="space-y-8">
@@ -40,7 +42,7 @@ export function CaseStudyFilter({
           return (
             <button
               aria-pressed={isActive}
-              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              className={`pill-button-compact border ${
                 isActive
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-background text-foreground hover:bg-muted"
@@ -59,43 +61,7 @@ export function CaseStudyFilter({
         <ul className="grid gap-6 md:grid-cols-2">
           {filteredCaseStudies.map((caseStudy) => (
             <li key={caseStudy.slug}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-                <p className="text-sm font-semibold text-muted-foreground">
-                  {getCategoryLabel(caseStudy.category)}
-                </p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-                  <Link
-                    className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                    href={`/work/${caseStudy.slug}`}
-                  >
-                    {caseStudy.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {caseStudy.client}
-                </p>
-                <p className="mt-4 leading-7 text-muted-foreground">
-                  {caseStudy.summary}
-                </p>
-
-                <ul
-                  aria-label="Project results"
-                  className="mt-6 space-y-2 border-t border-border pt-5"
-                >
-                  {caseStudy.metrics.map((metric) => (
-                    <li className="text-sm font-medium" key={metric}>
-                      {metric}
-                    </li>
-                  ))}
-                </ul>
-
-                <time
-                  className="mt-auto pt-6 text-sm text-muted-foreground"
-                  dateTime={caseStudy.publishedAt}
-                >
-                  {caseStudy.publishedAt}
-                </time>
-              </article>
+              <AppShowcaseCard caseStudy={caseStudy} />
             </li>
           ))}
         </ul>

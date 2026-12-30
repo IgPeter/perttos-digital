@@ -13,6 +13,7 @@ Build a type-safe content layer that reads `.mdx` files from `/content/case-stud
 * `metrics`: string[] (e.g., `["+145% Organic Traffic", "2.4x Conversion Rate"]`)
 * `publishedAt`: string (ISO date `YYYY-MM-DD`)
 * `featured`: boolean (default `false`)
+* `featuredOrder`: positive integer (optional; lower numbers appear first among featured case studies, before entries without an order)
 
 ### Blog Post Frontmatter (`/content/blog/*.mdx`)
 * `title`: string (required)

@@ -7,6 +7,7 @@ import type {
   BlogPostWithBody,
   CaseStudy,
   CaseStudyCategory,
+  CaseStudyPlatform,
   CaseStudyWithBody,
 } from "@/types/content";
 
@@ -22,6 +23,7 @@ const CASE_STUDY_CATEGORIES: readonly CaseStudyCategory[] = [
   "app-development",
   "growth-sales",
 ];
+const CASE_STUDY_PLATFORMS: readonly CaseStudyPlatform[] = ["web", "mobile"];
 const BLOG_CATEGORIES: readonly BlogCategory[] = [
   "engineering",
   "growth",
@@ -108,6 +110,26 @@ function requireString(
   return value;
 }
 
+function getOptionalString(
+  data: Record<string, unknown>,
+  field: string,
+  filePath: string,
+): string | undefined {
+  const value = data[field];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new Error(
+      `Invalid frontmatter in "${filePath}": "${field}" must be a non-empty string.`,
+    );
+  }
+
+  return value;
+}
+
 function requireCategory<T extends string>(
   data: Record<string, unknown>,
   field: string,
@@ -128,6 +150,35 @@ function requireCategory<T extends string>(
   }
 
   return value as T;
+}
+
+function isNonEmptyStringArray(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item: unknown) => typeof item === "string" && item.trim().length > 0,
+    )
+  );
+}
+
+function getOptionalStringArray(
+  data: Record<string, unknown>,
+  field: string,
+  filePath: string,
+): string[] | undefined {
+  const value = data[field];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (!isNonEmptyStringArray(value)) {
+    throw new Error(
+      `Invalid frontmatter in "${filePath}": "${field}" must be an array of non-empty strings.`,
+    );
+  }
+
+  return value;
 }
 
 function requirePublishedAt(
@@ -156,13 +207,7 @@ function requirePublishedAt(
 function getMetrics(data: Record<string, unknown>, filePath: string): string[] {
   const value = data.metrics;
 
-  if (
-    !Array.isArray(value) ||
-    !value.every(
-      (metric: unknown) =>
-        typeof metric === "string" && metric.trim().length > 0,
-    )
-  ) {
+  if (!isNonEmptyStringArray(value)) {
     throw new Error(
       `Invalid frontmatter in "${filePath}": "metrics" must be an array of non-empty strings.`,
     );
@@ -187,6 +232,26 @@ function getFeatured(data: Record<string, unknown>, filePath: string): boolean {
   return value;
 }
 
+function getOptionalPositiveInteger(
+  data: Record<string, unknown>,
+  field: string,
+  filePath: string,
+): number | undefined {
+  const value = data[field];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1) {
+    throw new Error(
+      `Invalid frontmatter in "${filePath}": "${field}" must be a positive integer.`,
+    );
+  }
+
+  return value;
+}
+
 function getSlug(filePath: string): string {
   return path.basename(filePath, path.extname(filePath));
 }
@@ -205,10 +270,24 @@ function toCaseStudy(
       CASE_STUDY_CATEGORIES,
       filePath,
     ),
+    platform:
+      data.platform === undefined
+        ? undefined
+        : requireCategory(
+            data,
+            "platform",
+            CASE_STUDY_PLATFORMS,
+            filePath,
+          ),
+    coverImage: getOptionalString(data, "coverImage", filePath),
+    gallery: getOptionalStringArray(data, "gallery", filePath),
+    mobileGallery: getOptionalStringArray(data, "mobileGallery", filePath),
+    liveUrl: getOptionalString(data, "liveUrl", filePath),
     summary: requireString(data, "summary", filePath),
     metrics: getMetrics(data, filePath),
     publishedAt: requirePublishedAt(data, filePath),
     featured: getFeatured(data, filePath),
+    featuredOrder: getOptionalPositiveInteger(data, "featuredOrder", filePath),
   };
 }
 
@@ -251,6 +330,22 @@ export async function getAllCaseStudies(): Promise<CaseStudy[]> {
   return caseStudies.sort((first, second) =>
     second.publishedAt.localeCompare(first.publishedAt),
   );
+}
+
+export function sortFeaturedCaseStudies(
+  caseStudies: readonly CaseStudy[],
+): CaseStudy[] {
+  return [...caseStudies].sort((first, second) => {
+    if (first.featuredOrder === undefined) {
+      return second.featuredOrder === undefined ? 0 : 1;
+    }
+
+    if (second.featuredOrder === undefined) {
+      return -1;
+    }
+
+    return first.featuredOrder - second.featuredOrder;
+  });
 }
 
 export async function getCaseStudyBySlug(

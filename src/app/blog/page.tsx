@@ -17,7 +17,7 @@ export default async function BlogPage() {
   const blogPosts = await getAllBlogPosts();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
+    <main className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <header className="mb-12 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Insights
@@ -35,7 +35,7 @@ export default async function BlogPage() {
         <ul className="grid gap-6 md:grid-cols-2">
           {blogPosts.map((blogPost) => (
             <li key={blogPost.slug}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+              <article className="surface-card surface-card-content flex h-full flex-col">
                 <p className="text-sm font-semibold text-muted-foreground">
                   {getCategoryLabel(blogPost.category)}
                 </p>

@@ -2,12 +2,15 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
+  --color-brand-orange: #d97236;
+  --color-brand-orange-strong: #9e471b;
+  --color-brand-orange-text: var(--brand-orange-text);
+  --color-brand-black: #171412;
+  --color-brand-black-soft: #211c19;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,72 +52,85 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  color-scheme: light;
+  --brand-orange-text: #9e471b;
+  --background: #ffffff;
+  --foreground: #171412;
+  --card: #ffffff;
+  --card-foreground: #171412;
+  --popover: #ffffff;
+  --popover-foreground: #171412;
+  --primary: #d97236;
+  --primary-foreground: #171412;
+  --secondary: #f3efec;
+  --secondary-foreground: #171412;
+  --muted: #f5f3f1;
+  --muted-foreground: #655c56;
+  --accent: #f8e8dd;
+  --accent-foreground: #482311;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e8e1dc;
+  --input: #ded5ce;
+  --ring: #d97236;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #faf8f6;
+  --sidebar-foreground: #171412;
+  --sidebar-primary: #d97236;
+  --sidebar-primary-foreground: #171412;
+  --sidebar-accent: #f8e8dd;
+  --sidebar-accent-foreground: #482311;
+  --sidebar-border: #e8e1dc;
+  --sidebar-ring: #d97236;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@layer components {
+  .surface-card {
+    @apply overflow-hidden rounded-2xl border border-border bg-card shadow-sm;
+  }
+
+  .surface-card-content {
+    padding: 1.5rem;
+  }
+
+  .pill-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors;
+  }
+
+  .pill-button-compact {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+
+  .pill-button:focus-visible,
+  .pill-button-compact:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-orange;
+  }
+
+  .form-field {
+    @apply mt-2 w-full rounded-lg border border-input bg-background px-3.5 py-3 text-foreground shadow-sm outline-none transition;
+  }
+
+  .form-field:focus-visible {
+    @apply border-brand-orange ring-2 ring-brand-orange/20;
+  }
+
+  .form-field[aria-invalid="true"] {
+    @apply border-destructive;
+  }
+
+  .form-field[aria-invalid="true"]:focus-visible {
+    @apply border-destructive ring-2 ring-destructive/20;
+  }
+}
+
+@media (min-width: 640px) {
+  .surface-card-content {
+    padding: 2rem;
+  }
 }
 
 @layer base {

@@ -12,7 +12,7 @@ export default async function WorkPage() {
   const caseStudies = await getAllCaseStudies();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
+    <main className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <header className="mb-12 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Selected work

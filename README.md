@@ -20,6 +20,29 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Lead form email configuration
+
+The contact form validates submissions with Zod. If `RESEND_API_KEY` is
+missing, submissions are logged to the server console. To deliver leads with
+Resend, configure the API key and both email addresses in `.env.local`:
+
+```env
+RESEND_API_KEY=re_your_api_key
+CONTACT_FROM_EMAIL="Perttos Digital <leads@your-verified-domain.com>"
+CONTACT_RECEIVER_EMAIL=perttosdigital@gmail.com
+```
+
+The sender address must be verified with Resend before messages can be
+delivered. Replace the example sender with a real, verified address in either
+`email@example.com` or `Name <email@example.com>` format.
+
+## End-to-end tests
+
+Install the Chromium browser once with `npx playwright install chromium`, then
+run `npm run test:e2e`. Playwright starts the development server on port 3100;
+lead inquiries in this test server are validated and logged locally without
+sending email.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

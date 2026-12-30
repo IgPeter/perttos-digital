@@ -2,7 +2,7 @@
 
 ## 1. Architecture & Hosting Summary
 * **Server:** Linux VPS (`/opt/perttos-digital`)
-* **Runtime:** Docker (`ghcr.io/<your-github-username>/perttos-digital:latest`) bound to `127.0.0.1:3000`
+* **Runtime:** Docker (`ghcr.io/igpeter/perttos-digital:latest`) bound to `127.0.0.1:3000`
 * **Reverse Proxy & SSL:** Nginx / Caddy terminating TLS on ports 80/443
 * **Health Endpoint:** `https://<your-domain>/api/health`
 

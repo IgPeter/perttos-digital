@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -21,11 +22,21 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           aria-label="Perttos Digital home"
-          className="text-lg font-bold tracking-tight text-brand-black"
+          className="flex items-center gap-2 text-lg font-bold tracking-tight text-brand-black"
           href="/"
           onClick={closeMenu}
         >
-          Perttos <span className="text-brand-orange-text">Digital</span>
+          <Image
+            alt="Perttos Digital logo"
+            className="rounded-md object-cover"
+            height={32}
+            priority
+            src="/images/pd_logo.jpeg"
+            width={32}
+          />
+          <span>
+            Perttos <span className="text-brand-orange-text">Digital</span>
+          </span>
         </Link>
 
         <nav

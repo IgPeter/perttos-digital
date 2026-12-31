@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: "Perttos Digital | Digital Products and Growth",
   description:
     "Web and mobile application development, digital growth, and conversion optimization for ambitious businesses.",
+  icons: {
+    icon: [{ url: "/images/pd_logo.jpeg", type: "image/jpeg" }],
+    shortcut: [{ url: "/images/pd_logo.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/images/pd_logo.jpeg", type: "image/jpeg" }],
+  },
 };
 
 export default function RootLayout({
